@@ -1,0 +1,50 @@
+{
+  "name": "Sample Two-Corridor Building",
+  "canvas": { "width": 12, "height": 20 },
+  "metres_per_unit": 2.5,
+
+  "_help": "Nodes are drawn as rectangles centred on (x, y) with size (w, h). type = room | corridor | exit. 'connections' lists physically connected pairs (doors / openings). Edit this file to change the building - no Python changes needed.",
+
+  "nodes": [
+    { "id": "EXIT_1",     "name": "EXIT 1",     "type": "exit",     "x": 6,  "y": 18.9, "w": 3.6,  "h": 1.4 },
+    { "id": "CORRIDOR_1", "name": "Corridor 1", "type": "corridor", "x": 6,  "y": 16.7, "w": 11.4, "h": 1.2 },
+
+    { "id": "ROOM_101",   "name": "Room 101",   "type": "room",     "x": 2,  "y": 14.1, "w": 3.4,  "h": 2.6 },
+    { "id": "ROOM_102",   "name": "Room 102",   "type": "room",     "x": 6,  "y": 14.1, "w": 3.4,  "h": 2.6 },
+    { "id": "ROOM_103",   "name": "Room 103",   "type": "room",     "x": 10, "y": 14.1, "w": 3.4,  "h": 2.6 },
+
+    { "id": "CORRIDOR_2", "name": "Corridor 2", "type": "corridor", "x": 6,  "y": 11.5, "w": 11.4, "h": 1.2 },
+
+    { "id": "ROOM_104",   "name": "Room 104",   "type": "room",     "x": 2,  "y": 8.9,  "w": 3.4,  "h": 2.6 },
+    { "id": "ROOM_105",   "name": "Room 105",   "type": "room",     "x": 6,  "y": 8.9,  "w": 3.4,  "h": 2.6 },
+    { "id": "ROOM_106",   "name": "Room 106",   "type": "room",     "x": 10, "y": 8.9,  "w": 3.4,  "h": 2.6 },
+
+    { "id": "ROOM_107",   "name": "Room 107",   "type": "room",     "x": 6,  "y": 5.8,  "w": 3.4,  "h": 1.6 },
+    { "id": "ROOM_108",   "name": "Room 108",   "type": "room",     "x": 6,  "y": 3.2,  "w": 3.4,  "h": 1.6 },
+
+    { "id": "EXIT_2",     "name": "EXIT 2",     "type": "exit",     "x": 6,  "y": 0.8,  "w": 3.6,  "h": 1.4 }
+  ],
+
+  "connections": [
+    ["EXIT_1",     "CORRIDOR_1"],
+
+    ["CORRIDOR_1", "ROOM_101"],
+    ["CORRIDOR_1", "ROOM_102"],
+    ["CORRIDOR_1", "ROOM_103"],
+
+    ["ROOM_101",   "CORRIDOR_2"],
+    ["ROOM_102",   "CORRIDOR_2"],
+    ["ROOM_103",   "CORRIDOR_2"],
+
+    ["CORRIDOR_2", "ROOM_104"],
+    ["CORRIDOR_2", "ROOM_105"],
+    ["CORRIDOR_2", "ROOM_106"],
+
+    ["ROOM_104",   "ROOM_107"],
+    ["ROOM_105",   "ROOM_107"],
+    ["ROOM_106",   "ROOM_107"],
+
+    ["ROOM_107",   "ROOM_108"],
+    ["ROOM_108",   "EXIT_2"]
+  ]
+}
